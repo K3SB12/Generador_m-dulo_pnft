@@ -1,0 +1,211 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-color: #f9f9fb;
+  color: #333;
+  line-height: 1.6;
+}
+.header {
+  background: #2c3e50;
+  color: white;
+  padding: 1rem 2rem;
+  text-align: center;
+}
+.header .logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.header h1 {
+  font-size: 1.5rem;
+}
+.container {
+  display: flex;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1rem;
+  gap: 2rem;
+}
+.guia {
+  flex: 1;
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.guia h3 {
+  margin-bottom: 1rem;
+  color: #2980b9;
+}
+.nota {
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: #7f8c8d;
+}
+.form {
+  flex: 2;
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.form h2 {
+  margin-bottom: 1.5rem;
+  color: #2c3e50;
+}
+.form label {
+  display: block;
+  margin: 1rem 0 0.5rem;
+  font-weight: 600;
+}
+.form select, .form input[type="text"] {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 1rem;
+}
+.checkbox-group label {
+  display: block;
+  margin: 0.4rem 0;
+  cursor: pointer;
+}
+.checkbox-group input {
+  margin-right: 8px;
+}
+.indicadores {
+  list-style: disc;
+  padding-left: 1.5rem;
+  margin: 0.5rem 0;
+}
+.error {
+  color: #e74c3c;
+  font-weight: 600;
+  display: none;
+}
+.radio-group label {
+  display: block;
+  margin: 0.4rem 0;
+  cursor: pointer;
+}
+.botones-accion {
+  margin-top: 1.5rem;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.btn-generar, .btn-limpiar, .btn-copilot, .btn-pdf, .btn-classroom, .btn-copiar, .btn-guardar {
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-generar { background: #3498db; }
+.btn-limpiar { background: #95a5a6; }
+.btn-copilot { background: #0078d4; }
+.btn-pdf { background: #d32f2f; }
+.btn-classroom { background: #4285f4; }
+.btn-copiar { background: #27ae60; }
+.btn-guardar { background: #8e44ad; }
+.resultado {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: #ecf0f1;
+  border-radius: 10px;
+}
+.actividad-item {
+  background: white;
+  padding: 1.2rem;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+.ilustracion-actividad {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.icono-nivel, .icono-area {
+  background: #3498db;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+.indicadores-actividad {
+  list-style: circle;
+  padding-left: 1.5rem;
+}
+details {
+  margin-top: 1rem;
+}
+summary {
+  cursor: pointer;
+  color: #2980b9;
+  font-weight: 600;
+}
+.saberes-completos {
+  margin-top: 0.5rem;
+  padding: 0.8rem;
+  background: #f8f9fa;
+  border-left: 3px solid #3498db;
+}
+
+/* Área de edición */
+.area-edicion {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: #f8f9fa;
+  border-radius: 10px;
+  border: 1px solid #e0e0e0;
+}
+.area-edicion h3 {
+  margin-bottom: 1rem;
+  color: #2c3e50;
+}
+#editorActividad {
+  width: 100%;
+  height: 300px;
+  padding: 12px;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  resize: vertical;
+}
+.botones-editor {
+  margin-top: 12px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+/* Botones adicionales */
+.btn-limpiar { background: #95a5a6; }
+.btn-copilot { background: #0078d4; }
+.btn-pdf { background: #d32f2f; }
+.btn-classroom { background: #4285f4; }
+.btn-guardar { background: #8e44ad; color: white; }
+.btn-cargar { background: #2c3e50; color: white; padding: 0.6rem 1rem; border: none; border-radius: 5px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.btn-copiar { background: #27ae60; }
+
+/* Contenedor IA */
+.contenedor-ia h3 {
+  margin-bottom: 1rem;
+  color: #2c3e50;
+}
+}

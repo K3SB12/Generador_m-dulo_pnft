@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PNFT - Diseñador de Módulos</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <header class="header">
+    <div class="logo">
+      <i class="fas fa-graduation-cap"></i>
+      <h1>Propuesta de diseño web para la Jefatura</h1>
+    </div>
+    <p>Soluciones innovadoras para mejorar la presencia en línea</p>
+  </header>
+  <main class="container">
+    <!-- Guía para el docente -->
+    <aside class="guia">
+      <h3><i class="fas fa-lightbulb"></i> ¿Cómo usar esta herramienta?</h3>
+      <ol>
+        <li>Selecciona el <strong>nivel educativo</strong> (Preescolar a 9°).</li>
+        <li>Elige el <strong>ciclo</strong> (se autocompleta según el nivel).</li>
+        <li>Selecciona un <strong>área de conocimiento</strong>.</li>
+        <li>Marca al menos <strong>2 saberes conceptuales</strong>.</li>
+        <li>Los <strong>indicadores de logro</strong> aparecerán automáticamente.</li>
+        <li>Escribe un <strong>tema específico</strong> (opcional).</li>
+        <li>Completa el resto del formulario y genera tu <strong>actividad sugerida</strong>.</li>
+      </ol>
+      <p class="nota"><i class="fas fa-info-circle"></i> Esta herramienta está alineada con el <strong>PNFT 2026</strong> del MEP.</p>
+    </aside>
+    <!-- Formulario principal -->
+    <form id="moduloForm" class="form">
+      <h2><i class="fas fa-cogs"></i> Crear módulo educativo personalizado</h2>
+      <!-- Nivel -->
+      <label for="nivel"><i class="fas fa-layer-group"></i> 1. Nivel educativo</label>
+      <select id="nivel" required>
+        <option value="">Selecciona...</option>
+        <option value="Preescolar">Preescolar</option>
+        <option value="1°">1°</option>
+        <option value="2°">2°</option>
+        <option value="3°">3°</option>
+        <option value="4°">4°</option>
+        <option value="5°">5°</option>
+        <option value="6°">6°</option>
+        <option value="7°">7°</option>
+        <option value="8°">8°</option>
+        <option value="9°">9°</option>
+      </select>
+      <!-- Ciclo -->
+      <label for="ciclo"><i class="fas fa-sync-alt"></i> 2. Ciclo</label>
+      <select id="ciclo" required>
+        <option value="">Selecciona...</option>
+        <option value="Preescolar">Preescolar</option>
+        <option value="I Ciclo">I Ciclo</option>
+        <option value="II Ciclo">II Ciclo</option>
+        <option value="III Ciclo">III Ciclo</option>
+      </select>
+      <!-- Área -->
+      <label for="area"><i class="fas fa-book"></i> 3. Área de conocimiento</label>
+      <select id="area" required>
+        <option value="">Selecciona...</option>
+        <option value="Apropiación tecnológica y Digital">Apropiación tecnológica y Digital</option>
+        <option value="Programación y Algoritmos">Programación y Algoritmos</option>
+        <option value="Computación física y Robótica">Computación física y Robótica</option>
+        <option value="Ciencia de datos e Inteligencia Artificial">Ciencia de datos e Inteligencia Artificial</option>
+      </select>
+      <!-- Tema específico -->
+      <label for="temaEspecifico"><i class="fas fa-tag"></i> Tema específico (opcional)</label>
+      <input type="text" id="temaEspecifico" placeholder="Ej: Reciclaje, Animales, Matemáticas en la cocina...">
+
+      <!-- Saberes conceptuales -->
+      <label for="saberes"><i class="fas fa-brain"></i> 4. Selecciona mínimo 2 saberes conceptuales</label>
+      <div id="saberesContainer" class="checkbox-group">
+        <!-- Se llenará dinámicamente -->
+      </div>
+      <p id="errorSaberes" class="error">⚠️ Selecciona al menos 2 saberes.</p>
+
+      <!-- Indicadores -->
+      <label><i class="fas fa-tasks"></i> 5. Indicadores de logro relacionados</label>
+      <ul id="indicadoresList" class="indicadores"></ul>
+
+      <!-- Saber procedimental y actitudinal -->
+      <label><i class="fas fa-user-check"></i> 6. Saberes sugeridos (automáticos)</label>
+      <div class="sugerencias">
+        <p><strong>Procedimental sugerido:</strong> <span id="procedimentalSugerido">—</span></p>
+        <p><strong>Actitudinal sugerido:</strong> <span id="actitudinalSugerido">—</span></p>
+      </div>
+
+      <!-- Lista completa de saberes (referencia) -->
+      <details>
+        <summary>Todos los saberes del PNFT (referencia)</summary>
+        <div class="saberes-completos">
+          <p><strong>Procedimentales:</strong> <span id="procedimentalesCompletos"></span></p>
+          <p><strong>Actitudinales:</strong> <span id="actitudinalesCompletos"></span></p>
+        </div>
+      </details>
+
+      <!-- Eje transversal -->
+      <label><i class="fas fa-project-diagram"></i> 7. Eje transversal</label>
+      <div class="radio-group">
+        <label><input type="radio" name="eje" value="Pensamiento computacional"> Pensamiento computacional</label>
+        <label><input type="radio" name="eje" value="Ciudadanía ética y digital"> Ciudadanía ética y digital</label>
+        <label><input type="radio" name="eje" value="Emprendimiento e innovación"> Emprendimiento e innovación</label>
+      </div>
+
+      <!-- Metodología -->
+      <label><i class="fas fa-chalkboard-teacher"></i> 8. Metodología</label>
+      <select id="metodologia" required>
+        <option value="">Selecciona...</option>
+        <option value="Aprendizaje basado en juegos">Aprendizaje basado en juegos</option>
+        <option value="Aprendizaje basado en retos">Aprendizaje basado en retos</option>
+        <option value="Design Thinking">Design Thinking</option>
+        <option value="Otra">Otra</option>
+      </select>
+      <input type="text" id="otraMetodologia" placeholder="Especifica..." style="display: none; margin-top: 8px;" />
+
+      <!-- Tecnología en el aula -->
+      <label><i class="fas fa-laptop"></i> 9. ¿Contás con tecnología en el aula?</label>
+      <div class="radio-group">
+        <label><input type="radio" name="tecnologia" value="Sí"> Sí</label>
+        <label><input type="radio" name="tecnologia" value="No"> No</label>
+      </div>
+
+      <!-- Botones de acción -->
+      <div class="botones-accion">
+        <button type="submit" class="btn-generar">
+          <i class="fas fa-magic"></i> Generar actividad sugerida
+        </button>
+        <button type="button" id="btnLimpiar" class="btn-limpiar" style="display: none;">
+          <i class="fas fa-trash"></i> Limpiar resultados
+        </button>
+        <button type="button" id="btnCopilot" class="btn-copilot" style="display: none;">
+          <i class="fas fa-robot"></i> Abrir en Copilot
+        </button>
+        <button type="button" id="btnPDFIA" class="btn-pdf" style="display: none;">
+          <i class="fas fa-file-pdf"></i> Guardar versión IA como PDF
+        </button>
+        <button type="button" id="btnClassroom" class="btn-classroom" style="display: none;">
+          <i class="fas fa-graduation-cap"></i> Enviar a Google Classroom
+        </button>
+        <button type="button" id="btnGuardarModulo" class="btn-guardar" style="display: none;">
+          <i class="fas fa-save"></i> Guardar módulo completo
+        </button>
+        <button type="button" id="btnCargarModulo" class="btn-cargar">
+          <i class="fas fa-folder-open"></i> Cargar módulo guardado
+        </button>
+      </div>
+
+      <!-- Resultado: actividades generadas -->
+      <div id="resultado" class="resultado" style="display: none;">
+        <h2><i class="fas fa-file-alt"></i> Actividad generada</h2>
+        <div id="historialActividades"></div>
+      </div>
+
+      <!-- Contenedor para versión mejorada por IA -->
+      <div id="contenedorIA" class="contenedor-ia" style="display: none; margin-top: 2rem; padding: 1.5rem; background: #f8f9fa; border-radius: 10px; border: 1px solid #e0e0e0;">
+        <h3><i class="fas fa-robot"></i> Versión mejorada con IA (pega aquí el resultado de Copilot)</h3>
+        <textarea id="editorIA" placeholder="Pega aquí la actividad mejorada por Copilot, ChatGPT u otra IA..." rows="12" style="width: 100%; font-family: 'Courier New', monospace; padding: 12px; border: 1px solid #ccc; border-radius: 6px; resize: vertical;"></textarea>
+        <div style="margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="button" id="btnCopiarIA" class="btn-copiar" style="background: #27ae60; color: white; padding: 0.6rem 1rem; border: none; border-radius: 5px; cursor: pointer;">
+            <i class="fas fa-copy"></i> Copiar al portapapeles
+          </button>
+        </div>
+      </div>
+
+      <!-- Input oculto para cargar módulo -->
+      <input type="file" id="cargarModulo" accept=".json" style="display: none;">
+    </form>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="js_data.js"></script>
+  <script src="js_app.js"></script>
+</body>
+</html>
