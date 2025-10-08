@@ -48,35 +48,48 @@ document.addEventListener('DOMContentLoaded', () => {
     otraMetodologia.style.display = metodologiaSelect.value === 'Otra' ? 'block' : 'none';
   });
 
-  // Cargar saberes
-  areaSelect.addEventListener('change', () => {
-    const nivel = nivelSelect.value;
-    const area = areaSelect.value;
-    saberesContainer.innerHTML = '';
-    indicadoresList.innerHTML = '';
-    document.getElementById('procedimentalSugerido').textContent = '—';
-    document.getElementById('actitudinalSugerido').textContent = '—';
-    errorSaberes.style.display = 'none';
-    btnLimpiar.style.display = 'none';
-    btnCopilot.style.display = 'none';
-    btnPDFIA.style.display = 'none';
-    btnClassroom.style.display = 'none';
-    btnGuardarModulo.style.display = 'none';
-    contenedorIA.style.display = 'none';
-
-    if (!nivel || !area) return;
-    if (PNFT_DATA[nivel] && PNFT_DATA[nivel][area]) {
-      const saberes = PNFT_DATA[nivel][area].saberes;
-      saberes.forEach(saber => {
-        const label = document.createElement('label');
-        label.innerHTML = `
-          <input type="checkbox" data-indicadores='${JSON.stringify(saber.indicadores)}' value="${saber.nombre}">
-          ${saber.nombre}
+// Cargar saberes al seleccionar área
+areaSelect.addEventListener('change', () => {
+  const nivel = nivelSelect.value;
+  const area = areaSelect.value;
+  saberesContainer.innerHTML = '';
+  indicadoresList.innerHTML = '';
+  document.getElementById('procedimentalSugerido').textContent = '—';
+  document.getElementById('actitudinalSugerido').textContent = '—';
+  errorSaberes.style.display = 'none';
+  if (!nivel || !area) return;
+  if (PNFT_DATA[nivel] && PNFT_DATA[nivel][area]) {
+    const saberes = PNFT_DATA[nivel][area].saberes;
+    saberes.forEach(saber => {
+      // Verificar si existe recurso
+      const tieneRecurso = typeof RECURSOS_POR_SABER !== 'undefined' &&
+                           RECURSOS_POR_SABER[nivel] &&
+                           RECURSOS_POR_SABER[nivel][area] &&
+                           RECURSOS_POR_SABER[nivel][area][saber.nombre];
+      
+      let botonesRecursos = '';
+      if (tieneRecurso) {
+        const nombreArchivo = RECURSOS_POR_SABER[nivel][area][saber.nombre];
+        const pdfUrl = `recursos/${encodeURIComponent(nivel)}/${encodeURIComponent(area)}/${nombreArchivo}.pdf`;
+        botonesRecursos = `
+          <span class="botones-recurso">
+            <a href="${pdfUrl}" target="_blank" title="Ver guía"><i class="fas fa-eye"></i></a>
+            <a href="${pdfUrl.replace('.pdf', '.pptx')}" download title="Descargar presentación"><i class="fas fa-download"></i></a>
+          </span>
         `;
-        saberesContainer.appendChild(label);
-      });
-    }
-  });
+      }
+
+      const label = document.createElement('label');
+      label.className = 'saber-item';
+      label.innerHTML = `
+        <input type="checkbox" data-indicadores='${JSON.stringify(saber.indicadores)}' value="${saber.nombre}">
+        ${saber.nombre}
+        ${botonesRecursos}
+      `;
+      saberesContainer.appendChild(label);
+    });
+  }
+});
 
   // Mostrar indicadores y sugerir saberes
   saberesContainer.addEventListener('change', () => {
@@ -104,7 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const checkboxes = saberesContainer.querySelectorAll('input[type="checkbox"]:checked');
-    if (checkboxes.length < 2) {
+    if (checkboxes.length < 1) {
       errorSaberes.style.display = 'block';
       return;
     }
@@ -405,9 +418,9 @@ function generarActividadConIA(nivel, area, saberes, eje, metodologia, tecnologi
     duracion: "40-80 minutos",
     materiales: tecnologia === 'Sí' ? "Dispositivos digitales, software educativo." : "Materiales físicos (cartulinas, fichas, marcadores).",
     desarrollo: [
-      "1. Inicio (10 min): Activación de conocimientos previos sobre los saberes seleccionados.",
-      "2. Desarrollo (30-50 min): Actividad práctica o proyecto guiado que integre los saberes.",
-      "3. Cierre (10-20 min): Reflexión grupal y socialización de resultados."
+      "Inicio (10 min): Activación de conocimientos previos sobre los saberes seleccionados.",
+      "Desarrollo (30-50 min): Actividad práctica o proyecto guiado que integre los saberes.",
+      "Cierre (10-20 min): Reflexión grupal y socialización de resultados."
     ],
     evaluacion: "Observación del proceso y producto final, valorando la aplicación de los saberes y la colaboración.",
     indicadores: indicadores,
