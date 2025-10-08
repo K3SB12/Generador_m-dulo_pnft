@@ -2,90 +2,36 @@ const PNFT_DATA = {
   "Preescolar": {
     "Apropiación tecnológica y Digital": {
       saberes: [
-        {
-          nombre: "Computadora",
-          indicadores: ["Identificar qué es una computadora y algunas de sus características, a partir de experiencias prácticas de interacción con dispositivos digitales."]
-        },
-        {
-          nombre: "Software",
-          indicadores: ["Reconocer elementos visuales básicos de la interfaz de software (iconos, botones, ventanas), interactuando con ellos mediante el uso guiado de dispositivos digitales."]
-        },
-        {
-          nombre: "Herramientas de creación de contenido multimedia",
-          indicadores: ["Reconocer las herramientas de creación de contenido multimedia según su utilidad: editor gráfico, grabadora de audio y video, en la creación de recursos digitales."]
-        },
-        {
-          nombre: "Hardware",
-          indicadores: ["Reconocer componentes básicos del hardware, como dispositivos de entrada y salida de datos, explorando su función al encender, usar o interactuar con la computadora en actividades cotidianas."]
-        },
-        {
-          nombre: "Internet",
-          indicadores: ["Reconocer qué es Internet y los requerimientos de un dispositivo para conectarse a Internet, realizando una exploración dirigida."]
-        },
-        {
-          nombre: "Conexión entre dispositivos",
-          indicadores: ["Reconocer la conexión entre dispositivos por bluetooth y los requerimientos de dispositivos digitales para conectarse, a través de una exploración dirigida."]
-        }
+        { nombre: "Computadora", indicadores: ["Identificar qué es una computadora y algunas de sus características, a partir de experiencias prácticas de interacción con dispositivos digitales."] },
+        { nombre: "Software", indicadores: ["Reconocer elementos visuales básicos de la interfaz de software (iconos, botones, ventanas), interactuando con ellos mediante el uso guiado de dispositivos digitales."] },
+        { nombre: "Herramientas de creación de contenido multimedia", indicadores: ["Reconocer las herramientas de creación de contenido multimedia según su utilidad: editor gráfico, grabadora de audio y video, en la creación de recursos digitales."] },
+        { nombre: "Hardware", indicadores: ["Reconocer componentes básicos del hardware, como dispositivos de entrada y salida de datos, explorando su función al encender, usar o interactuar con la computadora en actividades cotidianas."] },
+        { nombre: "Internet", indicadores: ["Reconocer qué es Internet y los requerimientos de un dispositivo para conectarse a Internet, realizando una exploración dirigida."] },
+        { nombre: "Conexión entre dispositivos", indicadores: ["Reconocer la conexión entre dispositivos por bluetooth y los requerimientos de dispositivos digitales para conectarse, a través de una exploración dirigida."] }
       ]
     },
     "Programación y Algoritmos": {
       saberes: [
-        {
-          nombre: "Entorno de programación iconográfico",
-          indicadores: ["Reconocer el entorno de programación iconográfico, interactuando con bloques de la interfaz, como desplazamiento, apariencia o sonido, mediante el uso guiado del docente."]
-        },
-        {
-          nombre: "Lateralidad y orientación espacial",
-          indicadores: ["Reconocer los conceptos de lateralidad y orientación espacial en la construcción de secuencias de acciones para la solución de retos de programación."]
-        },
-        {
-          nombre: "Evento",
-          indicadores: ["Reconocer que un evento desencadena una acción, identificando la relación de causa y efecto en juegos o actividades."]
-        },
-        {
-          nombre: "Estado",
-          indicadores: ["Reconocer el concepto de estado programando objetos que modifican las propiedades de orientación y/o dirección."]
-        },
-        {
-          nombre: "Algoritmo",
-          indicadores: ["Reconocer el concepto de algoritmo mediante secuencias de acciones lógicas y ordenadas, en la construcción de soluciones a desafíos propuestos."]
-        },
-        {
-          nombre: "Dato",
-          indicadores: ["Reconocer la importancia del dato en contexto físico y en contexto digital mientras soluciona desafíos propuestos."]
-        },
-        {
-          nombre: "Estructuras repetitivas",
-          indicadores: ["Reconocer estructuras repetitivas en secuencias de acciones durante la programación guiada de objetos digitales, distinguiendo si una acción se repite un número limitado o ilimitado de veces."]
-        }
+        { nombre: "Entorno de programación iconográfico", indicadores: ["Reconocer el entorno de programación iconográfico, interactuando con bloques de la interfaz, como desplazamiento, apariencia o sonido, mediante el uso guiado del docente."] },
+        { nombre: "Lateralidad y orientación espacial", indicadores: ["Reconocer los conceptos de lateralidad y orientación espacial en la construcción de secuencias de acciones para la solución de retos de programación."] },
+        { nombre: "Evento", indicadores: ["Reconocer que un evento desencadena una acción, identificando la relación de causa y efecto en juegos o actividades."] },
+        { nombre: "Estado", indicadores: ["Reconocer el concepto de estado programando objetos que modifican las propiedades de orientación y/o dirección."] },
+        { nombre: "Algoritmo", indicadores: ["Reconocer el concepto de algoritmo mediante secuencias de acciones lógicas y ordenadas, en la construcción de soluciones a desafíos propuestos."] },
+        { nombre: "Dato", indicadores: ["Reconocer la importancia del dato en contexto físico y en contexto digital mientras soluciona desafíos propuestos."] },
+        { nombre: "Estructuras repetitivas", indicadores: ["Reconocer estructuras repetitivas en secuencias de acciones durante la programación guiada de objetos digitales, distinguiendo si una acción se repite un número limitado o ilimitado de veces."] }
       ]
     },
     "Computación física y Robótica": {
       saberes: [
-        {
-          nombre: "Robot",
-          indicadores: ["Reconocer qué es un robot, sus componentes y algunos de sus usos, mediante actividades lúdicas de exploración o programación guiada."]
-        }
+        { nombre: "Robot", indicadores: ["Reconocer qué es un robot, sus componentes y algunos de sus usos, mediante actividades lúdicas de exploración o programación guiada."] }
       ]
     },
     "Ciencia de datos e Inteligencia Artificial": {
       saberes: [
-        {
-          nombre: "Dato",
-          indicadores: ["Identificar el dato y su importancia en situaciones cotidianas, reconociendo diferentes tipos como texto, imagen, sonido o video."]
-        },
-        {
-          nombre: "Estrategias para presentar datos",
-          indicadores: ["Reconocer gráficos pictóricos como estrategia para representar datos recolectados en actividades lúdicas."]
-        },
-        {
-          nombre: "Visualización de datos",
-          indicadores: ["Interpretar gráficos pictóricos como parte de la visualización de datos (colores, formas, cantidades), con apoyo del docente, relacionándolos con datos conocidos del entorno."]
-        },
-        {
-          nombre: "Realidad aumentada",
-          indicadores: ["Experimentar con realidad aumentada en entornos físicos mediante actividades sensoriales y lúdicas, con acompañamiento del docente."]
-        }
+        { nombre: "Dato", indicadores: ["Identificar el dato y su importancia en situaciones cotidianas, reconociendo diferentes tipos como texto, imagen, sonido o video."] },
+        { nombre: "Estrategias para presentar datos", indicadores: ["Reconocer gráficos pictóricos como estrategia para representar datos recolectados en actividades lúdicas."] },
+        { nombre: "Visualización de datos", indicadores: ["Interpretar gráficos pictóricos como parte de la visualización de datos (colores, formas, cantidades), con apoyo del docente, relacionándolos con datos conocidos del entorno."] },
+        { nombre: "Realidad aumentada", indicadores: ["Experimentar con realidad aumentada en entornos físicos mediante actividades sensoriales y lúdicas, con acompañamiento del docente."] }
       ]
     }
   },
@@ -454,6 +400,52 @@ const PNFT_DATA = {
   }
 };
 
-// Saberes procedimentales y actitudinales comunes (puedes usarlos en la app)
+// Saberes procedimentales y actitudinales comunes
 const SABERES_PROCEDIMENTALES = "Reconoce patrones, abstrae, generaliza, transfiere, modulariza, formula algoritmos, remezcla, depura, programa, comunica, colabora, piensa de forma creativa, maneja tecnologías de forma ética y segura.";
 const SABERES_ACTITUDINALES = "Gusto por la precisión, aprender del error, flexibilidad para manejar problemas, tolerancia a la frustración.";
+// === RECURSOS DIDÁCTICOS POR NIVEL, ÁREA Y SABER ===
+const RECURSOS_POR_SABER = {
+  "Preescolar": {
+    "Programación y Algoritmos": {
+      "Algoritmo": "Algoritmo_reconocimiento_patrones",
+      "Dato": "Dato físico",
+      "Dato": "Dato digital",
+      "Evento":"Evento",
+      "Secuencia": "Secuencia"
+    },
+    "Computación física y Robótica":{
+       "Robot" : "Robot_preescolar" 
+     },
+     "Ciencia de datos e Inteligencia Artificial": {
+      "Dato": "Dato"  
+     }
+  },
+
+  "1°": {
+    "Programación y Algoritmos": {
+      "Algoritmo": "Algoritmo_1°",
+      "Reconocimiento de patrones": "Reconocimiento de patrones",
+      "Estructuras repetitivas":"Ciclo_finito_infinito"
+    }
+  },
+  "2°": {
+    "Programación y Algoritmos": {
+      "Variable": "variables_2°"
+    }
+  },
+  "4°": {
+    "Programación y Algoritmos": {
+      "Algoritmo (pseudocódigo)": "Algoritmo_4°"
+    }
+  },
+  "5°": {
+    "Programación y Algoritmos": {
+      "Algoritmo (Diagrama de flujo)": "Algoritmo_diagrama_flujo_5°"
+    }
+  },
+  "6°": {
+    "Programación y Algoritmos": {
+      "Algoritmo": "Algoritmo_6°"
+    }
+  }
+};
